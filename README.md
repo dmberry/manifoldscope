@@ -145,7 +145,7 @@ Phase 0 shipped **Intrinsic Dimension Field** (Measure) and **Market-Colonisatio
 
 ## Getting Started
 
-Manifoldscope is two coordinated processes: a Python backend for the heavier numerics (intrinsic dimension, curvature, geodesics, persistent homology, bootstrap diagnostics) and a Next.js frontend that renders the interface and holds the embedding provider client. Both need to be running at the same time, in two separate terminals.
+Manifoldscope is two coordinated processes: a Python backend that embeds the sample and does the numerics (intrinsic dimension, curvature, geodesics, persistent homology, bootstrap diagnostics) and a Next.js frontend that renders the interface. Both need to be running at the same time, in two separate terminals.
 
 ### Prerequisites
 
@@ -169,7 +169,7 @@ cd backend
 ./setup.sh
 ```
 
-This creates a local `.venv` and installs FastAPI, scikit-learn, numpy, scipy, networkx, ripser, and their dependencies.
+This creates a local `.venv` and installs FastAPI, scikit-learn, numpy, scipy, ripser, and their dependencies.
 
 ### Running
 
@@ -203,80 +203,53 @@ Hosted providers and Ollama arrive with Phase 2b. For problems with API keys, lo
 
 ## Architecture
 
-```
-backend/                         # Python FastAPI
-  main.py                        # FastAPI app, CORS, route registration
-  provenance.py                  # ManifoldSource, SampleSpec, ProjectionSpec,
-                                 #   MetricSpec, ProbeSpec, ProvenanceRecord
-  sample/                        # Sample loading (concept list, Zotero export,
-                                 #   Vectorscope hidden-state import, Theoryscope
-                                 #   corpus-map import), sample hashing
-  embed/                         # Embedding pipelines (sentence-transformers
-                                 #   default; provider proxy for Atlas clients)
-  geometry/                      # Intrinsic dimension estimators (TwoNN, MLE,
-                                 #   local-PCA), curvature estimators
-                                 #   (Ollivier-Ricci), geodesic computation
-                                 #   (Isomap, diffusion distance), bootstrap
-  operations/
-    intrinsic_dimension.py       # Phase 0 Measure op
-    market_colonisation.py       # Phase 0 Critique op
-    (curvature, geodesic_map, density_gradient, void_atlas,
-     projection_distortion, sampling_bias, ideological_topography,
-     hegemonic_gravity, dissensus, grammatical_ideology, ... in later phases)
-  probes/
-    market-colonisation.md       # Curated probe list with provenance + partiality
-    (ideological-axes, colonial, archaeology-of-absence, refusal, commons, ...)
-  atlas/
-    entries/                     # Pre-computed Atlas entries (later phases)
+This is the code as it stands. Planned work is listed in the [Roadmap](#roadmap).
 
-src/
+```
+backend/                              # Python, FastAPI
+  main.py                             # Routes, request models, /status
+  provenance.py                       # ProvenanceRecord and its parts, hashing
+  sample/
+    loader.py                         # Looks up a sample by name
+    phil_of_tech.py                   # The one built-in sample
+  embed/
+    sentence_transformers.py          # Loads a model by id and embeds locally
+  geometry/                           # Numerics shared by the operations
+    intrinsic_dimension.py            # TwoNN
+    curvature.py                      # Forman-Ricci on the k-NN graph
+    density.py, geodesic.py           # k-NN density; Isomap shortest paths
+    bootstrap.py                      # Resampling for the sampling-bias diagnostic
+    persistent_homology.py            # H0 and H1 via ripser
+    projection.py, projections.py     # PCA; UMAP, t-SNE, PaCMAP, Isomap
+    distortion.py                     # Stress and trustworthiness
+    axis_projection.py, gravity.py    # Contested axes; attractor scores
+    markers.py, procrustes.py         # Marker distributions; two-model alignment
+  operations/                         # One file per operation: 7 Measure, 10 Critique
+  probes/                             # Editable Markdown probe lists and their loader
+
+src/                                  # TypeScript, Next.js
   app/
-    api/backend/[...path]/route.ts   # Next.js proxy to FastAPI on localhost:8000
-    layout.tsx                        # Editorial typography and fonts
-    page.tsx                          # Tabbed shell: Measure / Critique / Atlas
-    providers.tsx                     # ManifoldProvider
+    api/backend/[...path]/route.ts    # Proxy to the FastAPI backend
+    layout.tsx, page.tsx              # Fonts; the Measure / Critique / Atlas shell
+    providers.tsx                     # React context wrapper
   components/
-    layout/                           # Header, SampleLoader, StatusBar,
-                                      #   ProviderSettings
-    operations/
-      measure/                        # IntrinsicDimensionField (live);
-                                      #   others stubbed
-      critique/                       # MarketColonisationIndex (live);
-                                      #   others stubbed
-    atlas/                            # AtlasBrowser, AtlasEntry (later phases)
-    binding/                          # ProvenanceBindingCard (renders a Measure
-                                      #   attestation next to any Critique view)
-    viz/                              # ScatterPlot, GravityWell, HeatmapOverlay,
-                                      #   TopologyScene, Plot3DWrapper
-    shared/                           # SampleSelector, ProbeSelector,
-                                      #   ProvenanceBadge
+    layout/                           # Header, tabs, Help and Model dialogs
+    operations/measure/               # MeasurePanel and 7 operation views
+    operations/critique/              # CritiquePanel and 10 operation views
+    operations/atlas/                 # Placeholder for the planned Atlas
+    binding/                          # The Measure attestation card
+    shared/                           # Deep Dive panel, provenance badge
+    viz/                              # Plotly 2D and 3D wrappers
   context/
-    ManifoldContext.tsx               # Sample + provider + metric + projection state
-  hooks/
-    useBackend.ts                     # Thin fetch wrapper for the proxy route
-  lib/
-    embeddings/                       # Provider client + plugin modules
-                                      #   (adapted from Manifold Atlas)
-    geometry/                         # cosine, pca, umap, clusters,
-                                      #   persistent-homology
-                                      #   (adapted from Manifold Atlas)
-    provenance.ts                     # Frontend mirror of backend ProvenanceRecord
-    streaming.ts                      # NDJSON client + server helpers
-                                      #   (adapted from Theoryscope)
-    utils.ts
-    version.ts
-  types/
-    manifold.ts
-    react-plotly.d.ts
-
-public/
-  models/                             # Editable Markdown provider/model registry
-                                      #   (adapted from Manifold Atlas)
+    ManifoldContext.tsx               # Sample name, model choice, backend status
+  lib/                                # Provenance types, class-name helper, version,
+                                      #   NDJSON helpers (not yet used)
+  types/manifold.ts                   # Result types
 ```
 
-The architecture mirrors Theoryscope's and Vectorscope's pattern: a Next.js App Router frontend proxies all `/api/backend/*` requests to a FastAPI backend on `localhost:8000`. No CORS. The Python side owns the heavier numerics, the sample cache, and the provenance record; the TypeScript side owns the visualisation, the embedding provider orchestration, and the binding UI.
+The browser sends every request to `/api/backend/*`, and the Next.js server forwards it to FastAPI on `localhost:8000`, or to the address in `MANIFOLDSCOPE_BACKEND_URL`. The Python side does the embedding, the numerics and the provenance record. The TypeScript side draws the results and remembers the chosen model. Theoryscope and Vectorscope follow the same pattern.
 
-Heavy visualisations (Plotly 3D scatter, Three.js persistent-homology scenes) are code-split via `next/dynamic` to keep the initial bundle lean.
+Plotly is loaded on demand through `next/dynamic`, so it is not part of the initial bundle.
 
 ## Tech Stack
 
@@ -285,12 +258,10 @@ Heavy visualisations (Plotly 3D scatter, Three.js persistent-homology scenes) ar
 | Framework | Next.js 16 (App Router), React 19 |
 | Language | TypeScript 5 (strict), Python 3.11+ |
 | Styling | Tailwind CSS 3, editorial design system shared with the rest of the Vector Lab |
-| Visualisation | Plotly.js (GL3D), Three.js (@react-three/fiber), custom SVG |
+| Visualisation | Plotly.js, through react-plotly.js |
 | Backend | FastAPI, uvicorn |
 | Embeddings | Local `sentence-transformers` models; hosted providers and Ollama planned for Phase 2b |
-| Numerics (server) | numpy, scipy, scikit-learn, networkx, ripser, POT (optimal transport for Ollivier-Ricci) |
-| Numerics (client) | Custom PCA, custom cosine, umap-js, TypeScript Vietoris-Rips |
-| Icons | Lucide React |
+| Numerics | numpy, scipy, scikit-learn, ripser, umap-learn, pacmap (all in the backend) |
 
 ## Roadmap
 
