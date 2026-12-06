@@ -104,7 +104,7 @@ export function TemporalSedimentation() {
             data={[
               {
                 type: "scatter3d",
-                mode: "markers+text",
+                mode: "text+markers",
                 x: result.coords_3d.map((p) => p[0]),
                 y: result.coords_3d.map((p) => p[1]),
                 z: result.coords_3d.map((p) => p[2]),
@@ -116,7 +116,7 @@ export function TemporalSedimentation() {
                 marker: {
                   size: 5,
                   color: dominantIdx,
-                  colorscale: result.periods.map((_, i) => [
+                  colorscale: result.periods.map((_, i): [number, string] => [
                     i / Math.max(1, result.periods.length - 1),
                     PERIOD_PALETTE[i % PERIOD_PALETTE.length],
                   ]),

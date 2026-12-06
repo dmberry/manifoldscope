@@ -100,7 +100,7 @@ export function TrainingDataFingerprint() {
             data={[
               {
                 type: "scatter3d",
-                mode: "markers+text",
+                mode: "text+markers",
                 x: result.coords_3d.map((p) => p[0]),
                 y: result.coords_3d.map((p) => p[1]),
                 z: result.coords_3d.map((p) => p[2]),
@@ -112,7 +112,7 @@ export function TrainingDataFingerprint() {
                 marker: {
                   size: 5,
                   color: dominantIdx,
-                  colorscale: result.genres.map((_, i) => [
+                  colorscale: result.genres.map((_, i): [number, string] => [
                     i / Math.max(1, result.genres.length - 1),
                     PALETTE[i % PALETTE.length],
                   ]),

@@ -75,7 +75,7 @@ export function GeodesicMap() {
             data={[
               {
                 type: "scatter3d",
-                mode: "markers+text",
+                mode: "text+markers",
                 x: result.coords_3d.map((p) => p[0]),
                 y: result.coords_3d.map((p) => p[1]),
                 z: result.coords_3d.map((p) => p[2]),

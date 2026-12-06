@@ -21,7 +21,7 @@
 **Date:** 12 November 2026
 **Licence:** GPL-3.0-or-later
 
-Manifoldscope is a web-based research instrument for reading a single manifold intensively, as both a geometric object and an ideological object. It loads or imports a manifold (output embeddings from any provider, a Vectorscope hidden-state export, a Theoryscope corpus map), characterises its intrinsic geometry, and runs manifold-wide critical probes whose findings are bound to the geometric characterisation by a shared provenance record.
+Manifoldscope is a web-based research instrument for reading a single manifold intensively, as both a geometric object and an ideological object. It embeds a sample with an open-weight model running on your own machine, characterises the intrinsic geometry of the resulting manifold, and runs manifold-wide critical probes whose findings are bound to the geometric characterisation by a shared provenance record. The current version has one built-in sample. Hosted providers, your own samples, and imports from Vectorscope and Theoryscope are planned.
 
 The tool is designed for critical and empirical inquiry into the manifold as medium, not for engineering evaluation. Where existing vector-geometry tools are built for engineers tuning retrieval pipelines, and where alignment-research tools are built to inspect circuits and features inside a model, Manifoldscope treats the output geometry as the object of study and asks what shape it has and what that shape does.
 
@@ -244,7 +244,7 @@ src/                                  # TypeScript, Next.js
     ManifoldContext.tsx               # Sample name, model choice, backend status
   lib/                                # Provenance types, class-name helper, version,
                                       #   NDJSON helpers (not yet used)
-  types/manifold.ts                   # Result types
+  types/                              # Result types; a gap in Plotly's types filled
 ```
 
 The browser sends every request to `/api/backend/*`, and the Next.js server forwards it to FastAPI on `localhost:8000`, or to the address in `MANIFOLDSCOPE_BACKEND_URL`. The Python side does the embedding, the numerics and the provenance record. The TypeScript side draws the results and remembers the chosen model. Theoryscope and Vectorscope follow the same pattern.
