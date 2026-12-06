@@ -1,23 +1,24 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Manifoldscope documentation — Vector Lab family stack
    (Cormorant Garamond display + Source Serif 4 body + IBM Plex Mono).
-   Shared neutrals from the Vector Humanities site; one per-tool accent (bronze). */
+   Shared neutrals from the Vector Lab hub; one per-tool accent (bronze). */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Family neutrals (shared across the Vector Lab) */
-  --bg:          #f6f2e9;
-  --surface:     #fffdf8;
-  --surface-alt: #efe7d8;
-  --ink:         #141518;
-  --muted:       #5b5d66;
-  --rule:        #e2d9c8;
+  --bg:          #ffffff;
+  --surface:     #ffffff;
+  --surface-alt: #f5f6f8;
+  --ink:         #181818;
+  --muted:       #5a5d68;
+  --rule:        #e2e4ea;
 
   /* Per-tool accent (Manifoldscope bronze) */
   --accent:      #a8854d;
-  --accent-hover:#8b6c3b;
-  --accent-text: #fffdf8;
+  --accent-hover:#6b5129;
+  --accent-text: #866838;  /* small type: 5.2:1 on white */
+  --on-accent:   #ffffff;
 
   /* Type stack */
   --display: "Cormorant Garamond", "Garamond", "Hoefler Text", Georgia, serif;
@@ -28,6 +29,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg:          #141518;
   --surface:     #1b1d22;
   --surface-alt: #22252b;
@@ -36,12 +38,13 @@
   --rule:        #2d3038;
   --accent:      #c9a05e;
   --accent-hover:#dcb570;
-  --accent-text: #141518;
+  --accent-text: #c9a05e;
+  --on-accent:   #141518;
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -55,12 +58,12 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   border-bottom: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
   transition: color .15s, border-color .15s;
 }
-a:hover { color: var(--accent-hover); border-bottom-color: var(--accent); }
+a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-text); }
 
 /* Typography */
 
@@ -158,7 +161,7 @@ pre { max-width: 100%; }
   border: none;
   white-space: nowrap;
 }
-.crumb:hover { color: var(--accent); }
+.crumb:hover { color: var(--accent-text); }
 
 .wordmark em {
   font-style: normal;
@@ -180,7 +183,7 @@ pre { max-width: 100%; }
   border: none;
   white-space: nowrap;
 }
-.topnav a:hover { color: var(--accent); }
+.topnav a:hover { color: var(--accent-text); }
 
 .theme-toggle {
   display: inline-flex;
@@ -199,7 +202,7 @@ pre { max-width: 100%; }
 .theme-toggle svg {
   transition: transform .3s ease;
 }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle:hover { color: var(--accent-text); border-color: var(--accent-text); }
 .theme-toggle:hover svg { transform: rotate(180deg); }
 :root[data-theme="dark"] .theme-toggle svg { transform: rotate(180deg); }
 :root[data-theme="dark"] .theme-toggle:hover svg { transform: rotate(360deg); }
@@ -223,7 +226,7 @@ pre { max-width: 100%; }
 
 .family-line { display: block; margin-bottom: 14px; font-size: 0.9rem; color: var(--muted); }
 .family-line a { color: inherit; border-bottom-color: var(--muted); }
-.family-line a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.family-line a:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
 
 .hero h1 em {
   font-style: normal;
@@ -256,13 +259,13 @@ pre { max-width: 100%; }
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-radius: 999px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
   background: transparent;
   transition: background .15s, color .15s;
 }
-.cta:hover { background: var(--accent); color: var(--accent-text); border-bottom-color: var(--accent); }
-.cta.primary { background: var(--accent); color: var(--accent-text); }
+.cta:hover { background: var(--accent-text); color: var(--on-accent); border-bottom-color: var(--accent-text); }
+.cta.primary { background: var(--accent-text); color: var(--on-accent); }
 .cta.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 .hero-shot {
@@ -287,7 +290,7 @@ main {
   padding: 72px 24px 80px;
 }
 
-section { margin: 0 0 72px; scroll-margin-top: 80px; }
+section { margin: 0 0 72px; }
 
 main h2 {
   margin-bottom: 14px;
@@ -370,7 +373,7 @@ figcaption {
   font-size: 15px;
   border-radius: 4px;
 }
-.note strong { color: var(--accent); }
+.note strong { color: var(--accent-text); }
 
 /* FAQ */
 
@@ -394,9 +397,9 @@ figcaption {
   top: 16px;
   font-family: var(--mono);
   font-size: 20px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
-.faq details[open] summary { color: var(--accent); }
+.faq details[open] summary { color: var(--accent-text); }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details p,
 .faq details ul { color: var(--muted); font-size: 16.5px; max-width: 74ch; margin: 0 0 16px; }
@@ -422,7 +425,7 @@ figcaption {
 }
 
 .foot a { color: var(--muted); border: none; }
-.foot a:hover { color: var(--accent); }
+.foot a:hover { color: var(--accent-text); }
 
 /* Responsive */
 
