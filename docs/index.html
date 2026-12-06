@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Manifoldscope — Vector Lab</title>
+<title>Manifoldscope · Vector Lab</title>
 <meta name="description" content="Manifoldscope is a web-based research instrument for reading a single embedding manifold intensively, as both a geometric and an ideological object. Part of the Vector Lab." />
 <link rel="icon" href="assets/vector-lab.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,7 +70,7 @@
 
 <section id="about">
   <h2>What Manifoldscope does.</h2>
-  <p>Manifoldscope loads a single embedding manifold — the output vectors of one model under one sample — and runs two kinds of operation against it. Every finding carries a provenance record (manifold source, sample, metric, projection, probe list, parameters) so that results can be reproduced and cited.</p>
+  <p>Manifoldscope loads a single embedding manifold (the output vectors of one model under one sample) and runs two kinds of operation against it. Every finding carries a provenance record (manifold source, sample, metric, projection, probe list, parameters) so that results can be reproduced and cited.</p>
 
   <div class="cards">
     <div class="card">
@@ -83,7 +83,7 @@
     </div>
     <div class="card">
       <h3>Atlas: curated runs</h3>
-      <p>Pre-computed analyses on named samples, bundled with provenance and annotations. Ships in Phase 4.</p>
+      <p>Pre-computed analyses on named samples, bundled with provenance and annotations. Planned for Phase 4.</p>
     </div>
   </div>
 </section>
@@ -96,7 +96,7 @@
     <li><strong>Python 3.11+</strong> for the FastAPI backend.</li>
     <li><strong>Node.js 18+</strong> (20 LTS recommended) and <strong>npm</strong>.</li>
     <li><strong>Git</strong>, to clone the repository.</li>
-    <li>For the default local embedder, nothing further: Manifoldscope ships with <code>sentence-transformers</code> and runs MiniLM out of the box. For other providers see <a href="#api-keys">API keys</a>.</li>
+    <li>For the default local embedder, nothing further: Manifoldscope ships with <code>sentence-transformers</code> and runs MiniLM out of the box. No API key is needed.</li>
   </ul>
 
   <h4>Clone and install</h4>
@@ -127,17 +127,17 @@ uvicorn main:app --reload --port 8000</code></pre>
 <section id="use">
   <h2>Running your first operation.</h2>
   <ol class="steps">
-    <li>Open <a href="http://localhost:3000">localhost:3000</a>. The sample loader at the top picks the default Philosophy of Technology concept list.</li>
+    <li>Open <a href="http://localhost:3000">localhost:3000</a>. The built-in Philosophy of Technology concept list is already selected.</li>
     <li>Stay on the <strong>Measure</strong> tab, with <strong>Intrinsic Dimension</strong> selected.</li>
-    <li>Click <strong>Run</strong>. The backend embeds the sample under the configured provider, estimates per-point TwoNN local dimension, and streams the result back as NDJSON. The scatter colours each concept by its local dimension; the Deep Dive panel reports the quantitative breakdown.</li>
+    <li>Click <strong>Run</strong>. The backend embeds the sample with the model named in the header and estimates the TwoNN local dimension at each point. The scatter colours each concept by its local dimension; the Deep Dive panel reports the quantitative breakdown.</li>
     <li>Switch to <strong>Critique</strong>, pick <strong>Ideological Topography</strong>, and run again. The result renders alongside the Measure attestation that was computed on the same sample.</li>
   </ol>
 
-  <h4>Swap the sample</h4>
-  <p>The sample loader accepts a concept list (plain text, one concept per line), a Zotero export, a Vectorscope hidden-state export, or a Theoryscope corpus-map import. Every operation records which sample it ran against; two runs on different samples never share a provenance record.</p>
+  <h4>The sample</h4>
+  <p>This version has one sample, the Philosophy of Technology concept list. Loading your own concept list, a Zotero export, a Vectorscope hidden-state export or a Theoryscope corpus map is planned. Every result records the sample it ran against.</p>
 
-  <h4>Swap the provider</h4>
-  <p>The default is a local <code>sentence-transformers</code> model (no key, no quota). To switch to a hosted embedding model, see the next section.</p>
+  <h4>Changing the model</h4>
+  <p>Click <strong>Model</strong> in the header and type the id of any embedding model that <code>sentence-transformers</code> can load, for example <code>BAAI/bge-small-en-v1.5</code>. It is downloaded and run on your own machine.</p>
 
   <figure>
     <a href="screenshots/critique.png"><img src="screenshots/web/critique.webp" alt="Manifoldscope Critique tab: an Ideological Topography result on the market-commons axis, concepts coloured from blue to red by their lean." width="1600" height="1000" loading="lazy" /></a>
@@ -147,15 +147,11 @@ uvicorn main:app --reload --port 8000</code></pre>
 
 <section id="api-keys">
   <h2>Getting the API keys working.</h2>
-  <p>Hosted embedding providers all work the same way at a high level: register, create a key, paste the key into Manifoldscope's provider settings, pick a model. Each card below gives the key source, the key prefix, cost tier, and the one gotcha that bites first.</p>
-
   <div class="note">
-    <strong>Keys are stored locally.</strong> Manifoldscope keeps provider keys in your browser (IndexedDB). Keys are never sent to the Vector Lab or to any third party; the only outbound call carrying a key is the direct request to that provider's embedding endpoint. Clearing site data for <code>localhost:3000</code> removes them.
+    <strong>You do not need a key to use this version.</strong> Manifoldscope currently runs local <code>sentence-transformers</code> models only. It has nowhere to enter an API key and cannot call a hosted provider or Ollama. Both are planned for Phase 2b.
   </div>
 
-  <div class="note">
-    <strong>Current build.</strong> Phases 0–2a ship with the local <code>sentence-transformers</code> embedder enabled by default. The in-app provider-settings panel for hosted keys lands with Phase 2b. The procedures below are correct for key creation now; the paste step unlocks when 2b lands. Meanwhile, Ollama (below) runs locally and needs no key.
-  </div>
+  <p>The cards below say where each planned provider issues its keys, for anyone who wants one ready. The last card is the local route that works now.</p>
 
   <div class="providers">
 
@@ -166,7 +162,7 @@ uvicorn main:app --reload --port 8000</code></pre>
       </div>
       <p class="where">platform.openai.com/api-keys → <code>sk-…</code></p>
       <p class="model-hint"><code>text-embedding-3-large</code> (3072d) · <code>text-embedding-3-small</code> (1536d)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> a payment method is required before any call, including the first test. New accounts also default to a $0 spend cap — raise it at <em>Billing → Limits</em>.</p>
+      <p class="gotcha"><strong>Gotcha:</strong> API use is billed separately from a ChatGPT subscription, so the API account needs its own payment method or credit.</p>
     </div>
 
     <div class="provider">
@@ -176,7 +172,7 @@ uvicorn main:app --reload --port 8000</code></pre>
       </div>
       <p class="where">dash.voyageai.com → API Keys → <code>pa-…</code></p>
       <p class="model-hint"><code>voyage-3.5</code> · <code>voyage-3-large</code> · <code>voyage-3</code> (all 1024d)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> 50M tokens / month free across all keys on the account — not per key.</p>
+      <p class="gotcha"><strong>Gotcha:</strong> the free allowance depends on the model. Check Voyage's pricing page before a large run.</p>
     </div>
 
     <div class="provider">
@@ -186,7 +182,7 @@ uvicorn main:app --reload --port 8000</code></pre>
       </div>
       <p class="where">aistudio.google.com → Get API key → <code>AIza…</code></p>
       <p class="model-hint"><code>gemini-embedding-001</code> (3072d, Matryoshka-truncatable)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> use AI Studio, not Vertex. The key pins to a hidden GCP project; if it suddenly says <em>"API key not valid"</em>, the project was auto-reaped — create a new key.</p>
+      <p class="gotcha"><strong>Gotcha:</strong> create the key in AI Studio. Vertex AI is a separate route that needs a Google Cloud project with billing.</p>
     </div>
 
     <div class="provider">
@@ -195,7 +191,7 @@ uvicorn main:app --reload --port 8000</code></pre>
         <span class="badge free">Free</span>
       </div>
       <p class="where">dashboard.cohere.com → API Keys</p>
-      <p class="model-hint"><code>embed-v4.0</code> · <code>embed-v3.0</code> (1024d)</p>
+      <p class="model-hint"><code>embed-v4.0</code> · <code>embed-english-v3.0</code> · <code>embed-multilingual-v3.0</code></p>
       <p class="gotcha"><strong>Gotcha:</strong> the default key is a <em>Trial key</em>, rate-limited and non-commercial. A <em>Production key</em> requires a payment method.</p>
     </div>
 
@@ -206,7 +202,7 @@ uvicorn main:app --reload --port 8000</code></pre>
       </div>
       <p class="where">huggingface.co/settings/tokens → New token → <code>hf_…</code></p>
       <p class="model-hint">Any embedding model via the Inference API, e.g. <code>BAAI/bge-small-en-v1.5</code> (384d), <code>mixedbread-ai/mxbai-embed-large-v1</code>, <code>intfloat/multilingual-e5-large</code> (1024d)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> first request to a model cold-starts it (30–60s). Second call is fast. Pick a popular model to minimise cold starts, or switch to Ollama.</p>
+      <p class="gotcha"><strong>Gotcha:</strong> the token needs permission to make inference calls, and the hosted service does not serve every model on the Hub.</p>
     </div>
 
     <div class="provider">
@@ -221,61 +217,30 @@ uvicorn main:app --reload --port 8000</code></pre>
 
   </div>
 
-  <!-- Ollama gets its own steps block because it has an environment-variable step -->
-  <div>
-    <h3>Local provider · Ollama <span class="badge local" style="vertical-align: middle;">Local</span></h3>
-    <p>Ollama runs embedding models on your own CPU or GPU. No key, no network, no quota. This is the recommended path for offline work.</p>
-    <ol class="steps">
-      <li>Install Ollama from <a href="https://ollama.com/download">ollama.com/download</a>.</li>
-      <li>Pull an embedding model:
-<pre><code>ollama pull nomic-embed-text    # 768d, fast
-ollama pull mxbai-embed-large   # 1024d, better quality
-ollama pull embeddinggemma      # 768d, Google</code></pre>
-      </li>
-      <li>Allow the browser to call Ollama from <code>localhost:3000</code>:
-<pre><code>launchctl setenv OLLAMA_ORIGINS "http://localhost:3000"
-# restart Ollama (menubar icon → Quit, then relaunch)</code></pre>
-        <p class="mono" style="font-size: 12.5px; color: var(--muted); margin: 6px 0 0;">On Linux: add <code>Environment="OLLAMA_ORIGINS=http://localhost:3000"</code> to <code>~/.config/systemd/user/ollama.service.d/override.conf</code> then <code>systemctl --user restart ollama</code>.</p>
-      </li>
-      <li>Confirm Ollama is reachable: <code>curl http://localhost:11434/api/tags</code> should return the model list.</li>
-      <li>In Manifoldscope, open <strong>Settings → Providers → Ollama</strong>, leave the key blank, enter the model name (e.g. <code>nomic-embed-text</code>).</li>
-    </ol>
-    <div class="note" style="margin-top: 14px;">
-      <strong>Safari users:</strong> Safari blocks mixed-origin calls from an <code>https</code> page to a plain <code>http://localhost</code> endpoint, and sometimes blocks them from <code>http://localhost</code> too. If Ollama requests silently fail in Safari, use Chrome or Firefox, or run Manifoldscope from <code>http://127.0.0.1:3000</code> (Safari treats this origin differently).
-    </div>
-  </div>
-
-  <h4>Which provider for which operation</h4>
-  <ul>
-    <li><strong>Measure</strong> operations work with any provider. For reproducible open-weight geometry, prefer sentence-transformers or Ollama.</li>
-    <li><strong>Critique</strong> operations that bind geometry to training provenance (<em>Training-Data Fingerprinting</em>, <em>Synonymic Erosion</em>, <em>Metric Archaeology</em>) prefer open-weight backbones so model internals can be inspected. Commercial APIs will run them, but the archaeological reading is weaker.</li>
-    <li><strong>Metric Archaeology</strong> needs two embedders at once; MiniLM and MPNet are the defaults.</li>
-  </ul>
 </section>
 
 <section id="examples">
   <h2>Three worked examples.</h2>
 
-  <h3>1. A philosophy-of-technology sample under OpenAI vs MiniLM</h3>
+  <h3>1. One sample under two embedding models</h3>
   <ol class="steps">
-    <li>Load the default sample.</li>
-    <li>Configure OpenAI as above. Run <strong>Measure → Intrinsic Dimension</strong>; note the mean local ID.</li>
-    <li>Switch to the built-in sentence-transformers provider. Run the same operation again.</li>
-    <li>Open <strong>Measure → Metric Archaeology</strong>. The two embedders Procrustes-align with a quantified residual; the Jaccard overlap of each concept's k-NN tells you where the two models disagree about who neighbours whom.</li>
+    <li>Open <strong>Critique → Metric Archaeology</strong> and click <strong>Run</strong>. The sample is embedded with MiniLM and with MPNet; the first run downloads MPNet.</li>
+    <li>Read the Procrustes residual for how far the two geometries differ overall, and the Jaccard overlap of each concept's nearest neighbours for where they disagree.</li>
+    <li>Click <strong>Model</strong> in the header, type another id in either field, save, and recompute to compare a different pair.</li>
   </ol>
 
-  <h3>2. Ideology under a known axis</h3>
+  <h3>2. Ideology along a named axis</h3>
   <ol class="steps">
-    <li>Open <strong>Critique → Ideological Topography</strong>. The default probe gives five contested axes (freedom/control, labour/capital, nature/culture, individual/collective, universal/particular).</li>
-    <li>Run against the Philosophy of Technology sample. Each concept is scored on each axis; the heatmap colours each region by its net lean.</li>
-    <li>The <strong>Measure attestation</strong> card next to the result shows the intrinsic dimension and curvature of the same sample under the same embedder, so you can read the ideological pattern against the geometric one.</li>
+    <li>Open <strong>Critique → Ideological Topography</strong> and click <strong>Run</strong>. The probe has five axes: market/commons, liberal/radical, extractive/regenerative, western/non-western and human/more-than-human.</li>
+    <li>Choose an axis above the plot. Each concept is coloured by its lean towards one pole or the other.</li>
+    <li>Read the result against the <strong>Measure attestation</strong>, which gives the local intrinsic dimension of the same sample under the same model.</li>
   </ol>
 
-  <h3>3. Market colonisation of a technical vocabulary</h3>
+  <h3>3. Market vocabulary in a philosophical one</h3>
   <ol class="steps">
-    <li>Switch to a sample of your own — e.g. an export from your Zotero collection of AI-ethics abstracts.</li>
-    <li>Open <strong>Critique → Market-Colonisation Index</strong>. The probe lists market vocabulary (<em>customer</em>, <em>product</em>, <em>market</em>, <em>return</em>, <em>asset</em>, <em>liability</em>, …).</li>
-    <li>The gradient field shows how market vocabulary is distributed across your sample's manifold; the per-concept score ranks which of your concepts have been pulled closest to the market pole.</li>
+    <li>Open <strong>Critique → Market-Colonisation</strong> and click <strong>Run</strong>. The probe is a list of market words (<em>customer</em>, <em>product</em>, <em>price</em>, <em>profit</em>, <em>investment</em> and others).</li>
+    <li>Each concept is coloured by its similarity to the centre of that list.</li>
+    <li>To try a different vocabulary, edit <code>backend/probes/market-colonisation.md</code> and run again. The list's hash is stored in the provenance record.</li>
   </ol>
 
   <figure>
@@ -293,11 +258,11 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
   <h4>"ModuleNotFoundError: No module named 'ripser'"</h4>
   <p>Ripser needs a working C compiler. On macOS: <code>xcode-select --install</code>. On Debian/Ubuntu: <code>apt install build-essential</code>. Then re-run <code>./setup.sh</code>.</p>
 
-  <h4>HuggingFace times out on the first call</h4>
-  <p>Cold start. Re-run; the second call lands on a warm instance. If the model is routinely cold, pick a more popular one (e.g. <code>sentence-transformers/all-MiniLM-L6-v2</code>) or switch to Ollama.</p>
+  <h4>"Could not load embedding model"</h4>
+  <p>The id typed in the <strong>Model</strong> dialog could not be downloaded or loaded. Check it on huggingface.co, or choose <em>Clear to defaults</em> and save.</p>
 
   <h4>The <code>Run</code> button is disabled</h4>
-  <p>No sample loaded or no provider configured. The status bar at the bottom of the window reports which of the two is missing.</p>
+  <p>The backend is offline or an operation is still running. The header shows whether the backend is ready.</p>
 </section>
 
 <section id="faq">
@@ -349,12 +314,12 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
 
 <section id="family">
   <h2>The other Vector Lab tools.</h2>
-  <p>Manifoldscope is one of five tools in the Vector Lab. They share an editorial design system, an open-weight-friendly methodology, and a provenance plumbing pattern, and differ in their object:</p>
+  <p>Four of the other tools, and what each one studies:</p>
   <ul>
-    <li><a href="https://github.com/vector-lab-tools/vectorscope">Vectorscope</a> — internals of a single open-weight model (hidden states, attention, residual stream).</li>
-    <li><a href="https://github.com/vector-lab-tools/manifold-atlas">Manifold Atlas</a> — comparison of output geometries across many models.</li>
-    <li><a href="https://github.com/vector-lab-tools/theoryscope">Theoryscope</a> — the geometry of a corpus of theoretical texts.</li>
-    <li><a href="https://github.com/vector-lab-tools/LLMbench">LLMbench</a> — the surface of model outputs read as prose.</li>
+    <li><a href="https://github.com/vector-lab-tools/vectorscope">Vectorscope</a>: internals of a single open-weight model (hidden states, attention, residual stream).</li>
+    <li><a href="https://github.com/vector-lab-tools/manifold-atlas">Manifold Atlas</a>: comparison of output geometries across many models.</li>
+    <li><a href="https://github.com/vector-lab-tools/theoryscope">Theoryscope</a>: the geometry of a corpus of theoretical texts.</li>
+    <li><a href="https://github.com/vector-lab-tools/LLMbench">LLMbench</a>: the surface of model outputs read as prose.</li>
   </ul>
   <p>See the <a href="https://vector-lab-tools.github.io">Vector Lab overview</a> for the map of how they fit together.</p>
 </section>

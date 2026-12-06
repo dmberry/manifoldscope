@@ -152,7 +152,7 @@ Manifoldscope is two coordinated processes: a Python backend for the heavier num
 - **Python 3.11+** for the FastAPI backend.
 - **Node.js 18+** (20 LTS recommended) and **npm**.
 - **Git**, to clone the repository.
-- No API key is needed for the default route: the backend runs MiniLM locally via `sentence-transformers`. Hosted embedding models (OpenAI, Voyage, Google, Cohere, Hugging Face) need a key from that provider; [Ollama](https://ollama.com/) runs locally without one.
+- No API key. The backend runs MiniLM locally via `sentence-transformers`. Hosted providers (OpenAI, Voyage, Google, Cohere, Hugging Face) and Ollama are planned for Phase 2b and cannot be used yet.
 
 ### Installation
 
@@ -199,9 +199,7 @@ MANIFOLDSCOPE_COMPARISON_MODEL_ID=sentence-transformers/all-MiniLM-L12-v2 \
 uvicorn main:app --reload --port 8000
 ```
 
-Step-by-step key setup for each provider is on the [Manifoldscope docs page](https://vector-lab-tools.github.io/manifoldscope/#api-keys). For problems with API keys, local models and browser support across all the Vector Lab tools, see the [Vector Lab FAQ](https://vector-lab-tools.github.io/faq.html).
-
-Provider registry lives in `public/models/` as one Markdown file per provider. Add or remove models by editing the corresponding file. No rebuild required.
+Hosted providers and Ollama arrive with Phase 2b. Where each provider issues its keys is on the [Manifoldscope docs page](https://vector-lab-tools.github.io/manifoldscope/#api-keys). For problems with API keys, local models and browser support across all the Vector Lab tools, see the [Vector Lab FAQ](https://vector-lab-tools.github.io/faq.html).
 
 ## Architecture
 
@@ -289,11 +287,9 @@ Heavy visualisations (Plotly 3D scatter, Three.js persistent-homology scenes) ar
 | Styling | Tailwind CSS 3, editorial design system shared with the rest of the Vector Lab |
 | Visualisation | Plotly.js (GL3D), Three.js (@react-three/fiber), custom SVG |
 | Backend | FastAPI, uvicorn |
-| Embeddings | Pluggable provider client (OpenAI, Voyage, Google, Cohere, HuggingFace, Ollama, OpenRouter); sentence-transformers for local open-weight default |
+| Embeddings | Local `sentence-transformers` models; hosted providers and Ollama planned for Phase 2b |
 | Numerics (server) | numpy, scipy, scikit-learn, networkx, ripser, POT (optimal transport for Ollivier-Ricci) |
 | Numerics (client) | Custom PCA, custom cosine, umap-js, TypeScript Vietoris-Rips |
-| Streaming | NDJSON over FastAPI `StreamingResponse` |
-| Caching | IndexedDB (client) via `idb`; local disk (server) for computed geometry with provenance |
 | Icons | Lucide React |
 
 ## Roadmap
