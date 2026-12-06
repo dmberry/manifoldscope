@@ -50,7 +50,7 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <div>
-      <span class="eyebrow"><a href="https://vector-lab-tools.github.io/">Vector Lab</a> · a research instrument</span>
+      <span class="family-line"><a href="https://vector-lab-tools.github.io/">Vector Lab</a> · a research instrument</span>
       <h1>Manifold<em>scope</em></h1>
       <p class="lede">Intensive reading of a single embedding manifold, as a geometric object and as an ideological one.</p>
       <p class="sub">Load one model's output vectors under one sample. Measure the manifold's shape; probe its ideological grain; carry a provenance record on every finding so results can be reproduced and cited.</p>
@@ -69,36 +69,27 @@
 <main>
 
 <section id="about">
-  <div class="section-head">
-    <span class="num">01 · About</span>
-    <h2>What Manifoldscope does.</h2>
-  </div>
+  <h2>What Manifoldscope does.</h2>
   <p>Manifoldscope loads a single embedding manifold — the output vectors of one model under one sample — and runs two kinds of operation against it. Every finding carries a provenance record (manifold source, sample, metric, projection, probe list, parameters) so that results can be reproduced and cited.</p>
 
   <div class="cards">
     <div class="card">
-      <span class="tag">Measure</span>
-      <h3>Geometry</h3>
+      <h3>Measure: geometry</h3>
       <p>Intrinsic dimension, Forman-Ricci curvature, density gradient, geodesic map, sampling-bias, persistent homology, projection-distortion grid.</p>
     </div>
     <div class="card">
-      <span class="tag">Critique</span>
-      <h3>Ideology</h3>
+      <h3>Critique: ideology</h3>
       <p>Ideological topography, hegemonic gravity, market colonisation, normative transition, dissensus detector, grammatical ideology, training-data fingerprinting, temporal sedimentation, synonymic erosion, metric archaeology.</p>
     </div>
     <div class="card">
-      <span class="tag">Atlas</span>
-      <h3>Curated runs</h3>
+      <h3>Atlas: curated runs</h3>
       <p>Pre-computed analyses on named samples, bundled with provenance and annotations. Ships in Phase 4.</p>
     </div>
   </div>
 </section>
 
 <section id="install">
-  <div class="section-head">
-    <span class="num">02 · Install</span>
-    <h2>Installing it locally.</h2>
-  </div>
+  <h2>Installing it locally.</h2>
 
   <h4>Prerequisites</h4>
   <ul>
@@ -134,11 +125,8 @@ uvicorn main:app --reload --port 8000</code></pre>
 </section>
 
 <section id="use">
-  <div class="section-head">
-    <span class="num">03 · Use</span>
-    <h2>Running your first operation.</h2>
-  </div>
-  <ol>
+  <h2>Running your first operation.</h2>
+  <ol class="steps">
     <li>Open <a href="http://localhost:3000">localhost:3000</a>. The sample loader at the top picks the default Philosophy of Technology concept list.</li>
     <li>Stay on the <strong>Measure</strong> tab, with <strong>Intrinsic Dimension</strong> selected.</li>
     <li>Click <strong>Run</strong>. The backend embeds the sample under the configured provider, estimates per-point TwoNN local dimension, and streams the result back as NDJSON. The scatter colours each concept by its local dimension; the Deep Dive panel reports the quantitative breakdown.</li>
@@ -158,10 +146,7 @@ uvicorn main:app --reload --port 8000</code></pre>
 </section>
 
 <section id="api-keys">
-  <div class="section-head">
-    <span class="num">04 · API keys</span>
-    <h2>Getting the API keys working.</h2>
-  </div>
+  <h2>Getting the API keys working.</h2>
   <p>Hosted embedding providers all work the same way at a high level: register, create a key, paste the key into Manifoldscope's provider settings, pick a model. Each card below gives the key source, the key prefix, cost tier, and the one gotcha that bites first.</p>
 
   <div class="note">
@@ -237,10 +222,10 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <!-- Ollama gets its own steps block because it has an environment-variable step -->
-  <div class="steps">
+  <div>
     <h3>Local provider · Ollama <span class="badge local" style="vertical-align: middle;">Local</span></h3>
     <p>Ollama runs embedding models on your own CPU or GPU. No key, no network, no quota. This is the recommended path for offline work.</p>
-    <ol>
+    <ol class="steps">
       <li>Install Ollama from <a href="https://ollama.com/download">ollama.com/download</a>.</li>
       <li>Pull an embedding model:
 <pre><code>ollama pull nomic-embed-text    # 768d, fast
@@ -269,13 +254,10 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
 </section>
 
 <section id="examples">
-  <div class="section-head">
-    <span class="num">05 · Examples</span>
-    <h2>Three worked examples.</h2>
-  </div>
+  <h2>Three worked examples.</h2>
 
   <h3>1. A philosophy-of-technology sample under OpenAI vs MiniLM</h3>
-  <ol>
+  <ol class="steps">
     <li>Load the default sample.</li>
     <li>Configure OpenAI as above. Run <strong>Measure → Intrinsic Dimension</strong>; note the mean local ID.</li>
     <li>Switch to the built-in sentence-transformers provider. Run the same operation again.</li>
@@ -283,14 +265,14 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
   </ol>
 
   <h3>2. Ideology under a known axis</h3>
-  <ol>
+  <ol class="steps">
     <li>Open <strong>Critique → Ideological Topography</strong>. The default probe gives five contested axes (freedom/control, labour/capital, nature/culture, individual/collective, universal/particular).</li>
     <li>Run against the Philosophy of Technology sample. Each concept is scored on each axis; the heatmap colours each region by its net lean.</li>
     <li>The <strong>Measure attestation</strong> card next to the result shows the intrinsic dimension and curvature of the same sample under the same embedder, so you can read the ideological pattern against the geometric one.</li>
   </ol>
 
   <h3>3. Market colonisation of a technical vocabulary</h3>
-  <ol>
+  <ol class="steps">
     <li>Switch to a sample of your own — e.g. an export from your Zotero collection of AI-ethics abstracts.</li>
     <li>Open <strong>Critique → Market-Colonisation Index</strong>. The probe lists market vocabulary (<em>customer</em>, <em>product</em>, <em>market</em>, <em>return</em>, <em>asset</em>, <em>liability</em>, …).</li>
     <li>The gradient field shows how market vocabulary is distributed across your sample's manifold; the per-concept score ranks which of your concepts have been pulled closest to the market pole.</li>
@@ -303,10 +285,7 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
 </section>
 
 <section id="troubleshooting">
-  <div class="section-head">
-    <span class="num">06 · Troubleshooting</span>
-    <h2>When something goes wrong.</h2>
-  </div>
+  <h2>When something goes wrong.</h2>
 
   <h4>"Backend offline" in the header</h4>
   <p>The frontend cannot reach <code>http://localhost:8000</code>. Check the backend terminal, then <code>curl http://localhost:8000/status</code>. If the backend is running on a different host or port, set <code>MANIFOLDSCOPE_BACKEND_URL</code> before <code>npm run dev</code>.</p>
@@ -322,10 +301,7 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
 </section>
 
 <section id="faq">
-  <div class="section-head">
-    <span class="num">07 · FAQ</span>
-    <h2>Questions about the project.</h2>
-  </div>
+  <h2>Questions about the project.</h2>
   <div class="faq">
     <details>
       <summary>When was Manifoldscope first created?</summary>
@@ -372,10 +348,7 @@ ollama pull embeddinggemma      # 768d, Google</code></pre>
 </section>
 
 <section id="family">
-  <div class="section-head">
-    <span class="num">08 · Sibling instruments</span>
-    <h2>The rest of the family.</h2>
-  </div>
+  <h2>The other Vector Lab tools.</h2>
   <p>Manifoldscope is one of five tools in the Vector Lab. They share an editorial design system, an open-weight-friendly methodology, and a provenance plumbing pattern, and differ in their object:</p>
   <ul>
     <li><a href="https://github.com/vector-lab-tools/vectorscope">Vectorscope</a> — internals of a single open-weight model (hidden states, attention, residual stream).</li>
