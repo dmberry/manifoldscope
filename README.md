@@ -189,9 +189,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The default embedding model works without configuration. Load the default sample (Philosophy of Technology concept list) and click into the **Measure** tab to run Intrinsic Dimension Field, or the **Critique** tab to run the Market-Colonisation Index.
 
-### Configuring Providers
+### Choosing a Model
 
-**Choosing a model.** Click **Model** in the header and type any sentence-transformers or Hugging Face embedding model id (for example `BAAI/bge-small-en-v1.5`). The choice is stored in your browser and sent with every run; a second field sets the comparison model for Metric Archaeology. Leave the fields blank, or click **Clear to defaults** and then **Save**, to go back to MiniLM and MPNet. If a model id cannot be loaded, the operation panel shows the error and the rest of the instrument keeps working. To change the backend defaults without touching code, set environment variables before starting the backend:
+Click **Model** in the header and type any sentence-transformers or Hugging Face embedding model id (for example `BAAI/bge-small-en-v1.5`). The choice is stored in your browser and sent with every run; a second field sets the comparison model for Metric Archaeology. Leave the fields blank, or click **Clear to defaults** and then **Save**, to go back to MiniLM and MPNet. If a model id cannot be loaded, the operation panel shows the error and the rest of the instrument keeps working. To change the backend defaults without touching code, set environment variables before starting the backend:
 
 ```bash
 MANIFOLDSCOPE_MODEL_ID=BAAI/bge-small-en-v1.5 \
@@ -199,7 +199,7 @@ MANIFOLDSCOPE_COMPARISON_MODEL_ID=sentence-transformers/all-MiniLM-L12-v2 \
 uvicorn main:app --reload --port 8000
 ```
 
-Hosted providers and Ollama arrive with Phase 2b. Where each provider issues its keys is on the [Manifoldscope docs page](https://vector-lab-tools.github.io/manifoldscope/#api-keys). For problems with API keys, local models and browser support across all the Vector Lab tools, see the [Vector Lab FAQ](https://vector-lab-tools.github.io/faq.html).
+Hosted providers and Ollama arrive with Phase 2b. For problems with API keys, local models and browser support across all the Vector Lab tools, see the [Vector Lab FAQ](https://vector-lab-tools.github.io/faq.html).
 
 ## Architecture
 

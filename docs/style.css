@@ -19,9 +19,6 @@
   --accent-hover:#8b6c3b;
   --accent-text: #fffdf8;
 
-  /* Shared brand marks (not styling) */
-  --navy:        #0a1f44;
-
   /* Type stack */
   --display: "Cormorant Garamond", "Garamond", "Hoefler Text", Georgia, serif;
   --serif:   "Source Serif 4", "Source Serif Pro", "Charter", Georgia, serif;
@@ -329,65 +326,6 @@ h4 {
 
 .card p { font-size: 15px; margin: 0; color: var(--muted); }
 
-/* Provider grid — the API-key panels */
-
-.providers {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 24px 0;
-}
-
-.provider {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-}
-
-.provider-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.provider h3 { margin: 0; font-size: 20px; }
-
-.badge {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: var(--bg);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.badge.free  { color: #28491d; border-color: #a7c296; background: color-mix(in oklab, #a7c296 25%, var(--surface)); }
-.badge.paid  { color: #5c1d20; border-color: #d6a2a4; background: color-mix(in oklab, #d6a2a4 25%, var(--surface)); }
-.badge.local { color: var(--navy); border-color: #a7b4ce; background: color-mix(in oklab, #a7b4ce 25%, var(--surface)); }
-
-:root[data-theme="dark"] .badge.free  { color: #c6e2b5; background: color-mix(in oklab, #28491d 60%, var(--surface)); border-color: #4e7039; }
-:root[data-theme="dark"] .badge.paid  { color: #f0bcbe; background: color-mix(in oklab, #5c1d20 60%, var(--surface)); border-color: #864044; }
-:root[data-theme="dark"] .badge.local { color: #c3d1ed; background: color-mix(in oklab, var(--navy) 60%, var(--surface)); border-color: #3a4866; }
-
-.provider p { font-size: 15px; margin: 0 0 8px; }
-.provider p.model-hint { color: var(--muted); font-size: 14px; }
-.provider p.gotcha { font-size: 14px; margin-top: auto; padding-top: 10px; }
-.provider p.gotcha strong { color: var(--accent); }
-
-.provider .where {
-  font-family: var(--mono);
-  font-size: 13px;
-  margin: 0 0 10px;
-}
-
 /* Sequences: a numbered list with a rule between steps */
 
 ol.steps { margin: 12px 0 28px; }
@@ -493,7 +431,6 @@ figcaption {
   .hero-inner { grid-template-columns: 1fr; gap: 36px; }
   .hero .lede { max-width: 100%; }
   .cards { grid-template-columns: 1fr; }
-  .providers { grid-template-columns: 1fr; }
   .topnav { gap: 12px; font-size: 11px; }
   .topnav .hide-sm { display: none; }
   main { padding: 48px 20px 60px; }

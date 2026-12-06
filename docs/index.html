@@ -35,8 +35,7 @@
     </div>
     <nav class="topnav" aria-label="Primary">
       <a href="#about" class="hide-sm">About</a>
-      <a href="#install" class="hide-sm">Install</a>
-      <a href="#api-keys">API keys</a>
+      <a href="#install">Install</a>
       <a href="https://github.com/vector-lab-tools/manifoldscope">GitHub</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" title="Toggle light / dark theme">
         <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor">
@@ -56,7 +55,6 @@
       <p class="sub">Load one model's output vectors under one sample. Measure the manifold's shape; probe its ideological grain; carry a provenance record on every finding so results can be reproduced and cited.</p>
       <div class="cta-row">
         <a class="cta primary" href="#install">Install</a>
-        <a class="cta" href="#api-keys">Set up API keys</a>
         <a class="cta" href="https://github.com/vector-lab-tools/manifoldscope">Source</a>
       </div>
     </div>
@@ -96,7 +94,7 @@
     <li><strong>Python 3.11+</strong> for the FastAPI backend.</li>
     <li><strong>Node.js 18+</strong> (20 LTS recommended) and <strong>npm</strong>.</li>
     <li><strong>Git</strong>, to clone the repository.</li>
-    <li>For the default local embedder, nothing further: Manifoldscope ships with <code>sentence-transformers</code> and runs MiniLM out of the box. No API key is needed.</li>
+    <li id="api-keys">No API key. Manifoldscope runs embedding models on your own machine with <code>sentence-transformers</code>. Hosted providers and Ollama are planned for Phase 2b.</li>
   </ul>
 
   <h4>Clone and install</h4>
@@ -137,86 +135,12 @@ uvicorn main:app --reload --port 8000</code></pre>
   <p>This version has one sample, the Philosophy of Technology concept list. Loading your own concept list, a Zotero export, a Vectorscope hidden-state export or a Theoryscope corpus map is planned. Every result records the sample it ran against.</p>
 
   <h4>Changing the model</h4>
-  <p>Click <strong>Model</strong> in the header and type the id of any embedding model that <code>sentence-transformers</code> can load, for example <code>BAAI/bge-small-en-v1.5</code>. It is downloaded and run on your own machine.</p>
+  <p>Click <strong>Model</strong> in the header and type the id of any embedding model that <code>sentence-transformers</code> can load, for example <code>BAAI/bge-small-en-v1.5</code>. It is downloaded and run on your own machine. The default is <code>sentence-transformers/all-MiniLM-L6-v2</code>; to return to it, choose <em>Clear to defaults</em> and save. The default can also be set with the <code>MANIFOLDSCOPE_MODEL_ID</code> environment variable.</p>
 
   <figure>
     <a href="screenshots/critique.png"><img src="screenshots/web/critique.webp" alt="Manifoldscope Critique tab: an Ideological Topography result on the market-commons axis, concepts coloured from blue to red by their lean." width="1600" height="1000" loading="lazy" /></a>
     <figcaption>Critique tab: Ideological Topography on the market-commons axis. Each of the ten operations is shown with a Measure attestation on the same sample.</figcaption>
   </figure>
-</section>
-
-<section id="api-keys">
-  <h2>Getting the API keys working.</h2>
-  <div class="note">
-    <strong>You do not need a key to use this version.</strong> Manifoldscope currently runs local <code>sentence-transformers</code> models only. It has nowhere to enter an API key and cannot call a hosted provider or Ollama. Both are planned for Phase 2b.
-  </div>
-
-  <p>The cards below say where each planned provider issues its keys, for anyone who wants one ready. The last card is the local route that works now.</p>
-
-  <div class="providers">
-
-    <div class="provider">
-      <div class="provider-head">
-        <h3>OpenAI</h3>
-        <span class="badge paid">Paid</span>
-      </div>
-      <p class="where">platform.openai.com/api-keys → <code>sk-…</code></p>
-      <p class="model-hint"><code>text-embedding-3-large</code> (3072d) · <code>text-embedding-3-small</code> (1536d)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> API use is billed separately from a ChatGPT subscription, so the API account needs its own payment method or credit.</p>
-    </div>
-
-    <div class="provider">
-      <div class="provider-head">
-        <h3>Voyage AI</h3>
-        <span class="badge free">Free</span>
-      </div>
-      <p class="where">dash.voyageai.com → API Keys → <code>pa-…</code></p>
-      <p class="model-hint"><code>voyage-3.5</code> · <code>voyage-3-large</code> · <code>voyage-3</code> (all 1024d)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> the free allowance depends on the model. Check Voyage's pricing page before a large run.</p>
-    </div>
-
-    <div class="provider">
-      <div class="provider-head">
-        <h3>Google (AI Studio)</h3>
-        <span class="badge free">Free</span>
-      </div>
-      <p class="where">aistudio.google.com → Get API key → <code>AIza…</code></p>
-      <p class="model-hint"><code>gemini-embedding-001</code> (3072d, Matryoshka-truncatable)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> create the key in AI Studio. Vertex AI is a separate route that needs a Google Cloud project with billing.</p>
-    </div>
-
-    <div class="provider">
-      <div class="provider-head">
-        <h3>Cohere</h3>
-        <span class="badge free">Free</span>
-      </div>
-      <p class="where">dashboard.cohere.com → API Keys</p>
-      <p class="model-hint"><code>embed-v4.0</code> · <code>embed-english-v3.0</code> · <code>embed-multilingual-v3.0</code></p>
-      <p class="gotcha"><strong>Gotcha:</strong> the default key is a <em>Trial key</em>, rate-limited and non-commercial. A <em>Production key</em> requires a payment method.</p>
-    </div>
-
-    <div class="provider">
-      <div class="provider-head">
-        <h3>HuggingFace</h3>
-        <span class="badge free">Free</span>
-      </div>
-      <p class="where">huggingface.co/settings/tokens → New token → <code>hf_…</code></p>
-      <p class="model-hint">Any embedding model via the Inference API, e.g. <code>BAAI/bge-small-en-v1.5</code> (384d), <code>mixedbread-ai/mxbai-embed-large-v1</code>, <code>intfloat/multilingual-e5-large</code> (1024d)</p>
-      <p class="gotcha"><strong>Gotcha:</strong> the token needs permission to make inference calls, and the hosted service does not serve every model on the Hub.</p>
-    </div>
-
-    <div class="provider">
-      <div class="provider-head">
-        <h3>sentence-transformers</h3>
-        <span class="badge local">Local</span>
-      </div>
-      <p class="where">built in · nothing to configure</p>
-      <p class="model-hint">Default: <code>sentence-transformers/all-MiniLM-L6-v2</code> (384d). First run downloads ~90 MB to <code>~/.cache/huggingface/</code>.</p>
-      <p class="gotcha"><strong>Other models:</strong> click <strong>Model</strong> in the app header and type any sentence-transformers or Hugging Face model id. Blank fields, or <em>Clear to defaults</em> then <em>Save</em>, return to MiniLM. The backend default can also be set with <code>MANIFOLDSCOPE_MODEL_ID</code>.</p>
-    </div>
-
-  </div>
-
 </section>
 
 <section id="examples">
